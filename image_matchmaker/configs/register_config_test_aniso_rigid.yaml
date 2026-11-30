@@ -1,6 +1,6 @@
 fixed_image:
   source_path: "example_data/platy1_muscles_stardist_fixed.tif"
-  path: "example_data/deformed_data/platy1_muscles_stardist_aniso_fixed.tif"
+  path: "example_data/deformed_data/platy1_muscles_stardist_fixed_rotated.tif"
   x_res: 1
   y_res: 1
   z_res: 1
@@ -13,7 +13,7 @@ moving_image:
   ref_path: "example_data/test_data/moving_aniso_rigid_aligned.tif"
   ref_url: "https://github.com/kreshuklab/image-matchmaker/releases/download/test_data-v0.3/moving_aniso_rigid_aligned.tif"
 
-log_dir: "data/test_rigid_registration"
+log_dir: "data/test_aniso_rigid_registration"
 
 prealignment:
   axis_orientation: "auto"
@@ -29,6 +29,6 @@ matching:
   min_neighbours: 10
   max_dist: 30
 
-mobie_export: True
+mobie_export: False
 semantic_seg: True
 mobie_dataset_name: "platy1_muscles_stardist"
