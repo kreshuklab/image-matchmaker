@@ -20,6 +20,8 @@ from image_matchmaker.utils import (
 def run_pipline(
     registration_config_path=None,
     transform_config_path=None,
+    default_reg_config="register_config_test_rigid.yaml",
+    default_tf_config="register_config_test_rigid_apply_transform.yaml",
     cores=8,
     test_dir="tmp_pytest",
     enable_aniso=False,
@@ -33,20 +35,27 @@ def run_pipline(
 
     # Load config files
     if registration_config_path is None:
-        reg_config = files("image_matchmaker").joinpath("configs/register_config_test_rigid.yaml").read_text(encoding="utf-8")
+        default_reg_config_path = f"configs/{default_reg_config}"
+        reg_config = files("image_matchmaker").joinpath(default_reg_config_path).read_text(encoding="utf-8")
         registration_config = yaml.safe_load(reg_config)
+        print(f"\n🚀 Test registration workflow using default config: {default_reg_config_path}")
     else:
         registration_config = load_config(registration_config_path)
+        print(f"\n🚀 Test registration workflow using custom config: {registration_config_path}")
 
     if transform_config_path is None:
-        tf_config = files("image_matchmaker").joinpath("configs/register_config_test_rigid_apply_transform.yaml").read_text(encoding="utf-8")
+        default_tf_config_path = f"configs/{default_tf_config}"
+        tf_config = files("image_matchmaker").joinpath(default_tf_config_path).read_text(encoding="utf-8")
         transform_config = yaml.safe_load(tf_config)
+        print(f"\n🚀 Test apply-transform workflow using default config: {default_tf_config_path}")
     else:
         transform_config = load_config(transform_config_path)
+        print(f"\n🚀 Test apply-transform workflow using custom config: {transform_config_path}")
 
     # Generate deformed data
     deform_test_data(config=registration_config, enable_aniso=enable_aniso, enable_elastic=enable_elastic)
 
+    ori_log_dir = registration_config["log_dir"]
     registration_config["log_dir"] = str(test_dir)
     registration_config["matching"]["max_dist"] = 10
 
@@ -61,19 +70,19 @@ def run_pipline(
         cores=cores,
     )
 
-    log_dir = Path(transform_config["log_dir"].replace("data/test_rigid_registration", str(test_dir)))
+    log_dir = Path(transform_config["log_dir"].replace(ori_log_dir, str(test_dir)))
     log_dir.mkdir(parents=True, exist_ok=True)
 
     for moving_img in transform_config["moving_images"]:
-        moving_img["input_path"] = moving_img["input_path"].replace("data/test_rigid_registration", str(test_dir))
-        moving_img["output_path"] = moving_img["output_path"].replace("data/test_rigid_registration", str(test_dir))
+        moving_img["input_path"] = moving_img["input_path"].replace(ori_log_dir, str(test_dir))
+        moving_img["output_path"] = moving_img["output_path"].replace(ori_log_dir, str(test_dir))
     transform_config["log_dir"] = str(log_dir)
     transform_config["parameter_map_path"] = transform_config[
         "parameter_map_path"
-    ].replace("data/test_rigid_registration", str(test_dir))
+    ].replace(ori_log_dir, str(test_dir))
     prealignment_transform_path = transform_config.get("prealignment_transform_path")
     if prealignment_transform_path:
-        transform_config["prealignment_transform_path"] = prealignment_transform_path.replace("data/test_rigid_registration", str(test_dir))
+        transform_config["prealignment_transform_path"] = prealignment_transform_path.replace(ori_log_dir, str(test_dir))
 
     tmp_config_path = log_dir / "apply_transform.yaml"
     with open(tmp_config_path, "w") as f:
@@ -91,8 +100,8 @@ def run_pipline(
     moving_path = test_dir / f"{moving_name}.n5"
 
     input_img = read_volume(moving_path, "input")
-    result_img = read_volume(moving_path, "pointset_alignment_prealignment_space")
-    warped_img = read_volume(moving_path, "pointset_alignment_transform_prealigned")
+    result_img = read_volume(moving_path, "pointset_alignment")
+    warped_img = read_volume(moving_path, "pointset_alignment_transform")
 
     assert_arrays_equal(result_img, warped_img)
 
@@ -123,4 +132,13 @@ def run_pipline(
 
 
 def test_workflow():
-    run_pipline()
+    run_pipline(
+        default_reg_config="register_config_test_rigid.yaml",
+        default_tf_config="register_config_test_rigid_apply_transform.yaml",
+    )
+
+    run_pipline(
+        default_reg_config="register_config_test_aniso_rigid.yaml",
+        default_tf_config="register_config_test_aniso_rigid_apply_transform.yaml",
+        enable_aniso=True,
+    )
