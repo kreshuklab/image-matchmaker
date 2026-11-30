@@ -10,7 +10,7 @@ moving_image:
   x_res: 1
   y_res: 1
   z_res: 1
-  ref_path: "example_data/test_data/moving_pointset_aligned.tif"
+  ref_path: "example_data/test_data/moving_rigid_aligned.tif"
   ref_url: "https://github.com/kreshuklab/image-matchmaker/releases/download/test_data-v1.2/moving_pointset_aligned.tif"
 
 log_dir: "data/test_rigid_registration"

@@ -24,7 +24,7 @@ moving_images:
       x_res: 1
       y_res: 1
       z_res: 1
-    output_path: "data/test_rigid_registration/moving_image.tif"
+    output_path: "data/test_rigid_registration/moving_rigid_aligned.tif"
     output_key: "pointset_alignment_transform"
     output_resolution:
     interpolation_order: 0
