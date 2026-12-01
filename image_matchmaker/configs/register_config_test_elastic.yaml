@@ -10,8 +10,8 @@ moving_image:
   x_res: 1
   y_res: 1
   z_res: 1
-  ref_path:
-  ref_url:
+  ref_path: "example_data/test_data/moving_elastic_aligned.tif"
+  ref_url: "https://github.com/kreshuklab/image-matchmaker/releases/download/test_data-v1.3/moving_elastic_aligned.tif"
 
 log_dir: "data/test_elastic_registration"
 
@@ -27,7 +27,7 @@ coherent_point_drift:
 matching:
   method: ilp        # ilp | hungarian | sinkhorn
   min_neighbours: 10
-  max_dist: 10  # reduce if matching step runs out of memory
+  max_dist: 30  # reduce if matching step runs out of memory
 
 mobie_export: False
 semantic_seg: True
