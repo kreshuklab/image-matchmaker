@@ -212,4 +212,5 @@ def deform_test_data(
 if __name__ == "__main__":
     cfg_dir = Path(__file__).parents[1] / "configs"
     deform_test_data(cfg_path=cfg_dir / "register_config_test_rigid.yaml")
+    deform_test_data(cfg_path=cfg_dir / "register_config_test_aniso_rigid.yaml", enable_aniso=True)
     deform_test_data(cfg_path=cfg_dir / "register_config_test_elastic.yaml", enable_elastic=True)
