@@ -281,6 +281,7 @@ def plot_landmark_overlay(
     title="",
     fixed_bg=None,
     moving_bg=None,
+    show_names=True,
 ):
     """Overlay fixed and moving landmarks in three orthogonal projections.
 
@@ -301,6 +302,7 @@ def plot_landmark_overlay(
         title: figure title, e.g. "after CPD | mean LRE 22.17 µm"
         fixed_bg, moving_bg: optional (N, 3) instance centroids in µm, drawn as a faint
             cloud for anatomical context
+        show_names: write the landmark name next to each fixed landmark
     """
     # _slice_gc_coords takes (z, y, x), positions here are (x, y, z), hence the [::-1].
     # Unpacking a (3, N) array yields three (N,) rows, so whole clouds go through it too.
@@ -329,7 +331,8 @@ def plot_landmark_overlay(
             ax.plot([fx, mx], [fy, my], c="grey", linewidth=0.5, zorder=4)
             ax.scatter(fx, fy, c="red", s=15, zorder=5, linewidths=0)
             ax.scatter(mx, my, c="blue", s=15, zorder=5, linewidths=0)
-            ax.text(fx + 2, fy, name, fontsize=4, color="red", zorder=6, va="center")
+            if show_names:
+                ax.text(fx + 2, fy, name, fontsize=4, color="red", zorder=6, va="center")
 
         ax.set_aspect("equal")
         ax.invert_yaxis()  # scatter defaults to origin bottom-left; put it top-left
