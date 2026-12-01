@@ -142,3 +142,9 @@ def test_workflow():
         default_tf_config="register_config_test_aniso_rigid_apply_transform.yaml",
         enable_aniso=True,
     )
+
+    run_pipline(
+        default_reg_config="register_config_test_elastic.yaml",
+        default_tf_config="register_config_test_elastic_apply_transform.yaml",
+        enable_elastic=True,
+    )
